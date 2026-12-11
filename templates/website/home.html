@@ -11,12 +11,14 @@ Home | BluePeak Infra & Constructions
 
 {% block content %}
 
-<!-- Hero Section -->
+<!-- ===================================
+     HERO SECTION
+==================================== -->
+
 <section class="hero-section">
 
     <div class="hero-container">
 
-        <!-- Left Side: Hero Content -->
         <div class="hero-content">
 
             <h1>
@@ -31,81 +33,101 @@ Home | BluePeak Infra & Constructions
 
         </div>
 
-        <!-- Right Side: Consultation Form -->
         <div class="consultation-card" id="consultation">
 
             <h2>Talk to Our Expert</h2>
 
-            <form id="consultationForm" method="post">
+            {% for message in messages %}
+            <div class="alert alert-success py-2" role="status">
+                {{ message }}
+            </div>
+            {% endfor %}
+
+            <form id="consultationForm" method="post" action="{% url 'website:home' %}#consultation">
 
                 {% csrf_token %}
 
-                <!-- Name -->
+                {% if form.errors %}
+                <div class="alert alert-danger py-2" role="alert">
+
+                    {% for field in form %}
+                    {% for error in field.errors %}
+                    <div>{{ field.label }}: {{ error }}</div>
+                    {% endfor %}
+                    {% endfor %}
+
+                    {{ form.non_field_errors }}
+
+                </div>
+                {% endif %}
+
                 <div class="consultation-field">
-                    <input type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name" required>
+
+                    <input type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name"
+                        maxlength="100" value="{{ form.name.value|default_if_none:'' }}" required>
+
                 </div>
 
-                <!-- Phone Number -->
                 <div class="consultation-field phone-field">
 
                     <span class="phone-prefix">
 
-    <img src="{% static 'images/india-flag.svg' %}"
-         alt="India"
-         class="indian-flag">
+                        <img src="{% static 'images/india-flag.svg' %}" alt="India" class="indian-flag">
 
-    +91-
+                        +91-
 
-</span>
+                    </span>
 
                     <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number"
-                        autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" required>
+                        autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10"
+                        value="{{ form.phone.value|default_if_none:'' }}" required>
 
                 </div>
 
-                <!-- Project Type -->
                 <div class="consultation-field">
 
-                    <label for="projectType">
-                        Project Type
-                    </label>
+                    <label for="projectType">Project Type</label>
 
                     <select id="projectType" name="project_type" required>
 
-                        <option value="" disabled selected>
+                        <option value="" disabled {% if not form.project_type.value %}selected{% endif %}>
                             Select type
                         </option>
 
-                        <option value="Residential">Residential</option>
-                        <option value="Commercial">Commercial</option>
-                        <option value="Renovation">Renovation</option>
-                        <option value="Interior">Interior</option>
+                        {% for value, label in form.project_type.field.choices %}
+
+                        {% if value %}
+                        <option value="{{ value }}" {% if form.project_type.value == value %}selected{% endif %}> {{ label
+                            }}
+                        </option>
+                        {% endif %}
+
+                        {% endfor %}
 
                     </select>
 
                 </div>
 
-                <!-- Location -->
                 <div class="consultation-field">
 
-                    <label for="location">
-                        Location
-                    </label>
+                    <label for="location">Location</label>
 
                     <select id="location" name="location" required>
 
-                        <option value="Chennai" selected>Chennai</option>
-                        <option value="Bangalore">Bangalore</option>
-                        <option value="Hyderabad">Hyderabad</option>
-                        <option value="Mumbai">Mumbai</option>
-                        <option value="Delhi NCR">Delhi NCR</option>
-                        <option value="Other Cities">Other Cities</option>
+                        {% for value, label in form.location.field.choices %}
+
+                        {% if value %}
+                        <option value="{{ value }}" {% if form.location.value == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endif %}
+
+                        {% endfor %}
 
                     </select>
 
                 </div>
 
-                <!-- Submit Button -->
                 <div class="consultation-submit">
 
                     <button type="submit" class="consultation-btn">
@@ -128,13 +150,531 @@ Home | BluePeak Infra & Constructions
 
     </div>
 
-    <!-- Chatbot Launcher -->
-    <button type="button" class="chatbot-launcher" aria-label="Chat with Alex">
+    <button type="button" class="chatbot-launcher" aria-label="Chat with Alex" aria-controls="chatbotPanel"
+        aria-expanded="false">
 
         <img src="{% static 'images/chatbot.png' %}" alt="Alex chatbot">
 
     </button>
 
+    <!-- Basic Chat Assistant -->
+
+    <div class="chatbot-panel" id="chatbotPanel" hidden>
+
+        <div class="chatbot-header">
+
+            <span>Alex — BluePeak Assistant</span>
+
+            <button type="button" id="closeChatbot" aria-label="Close chat">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="chatbot-body">
+
+            <p>
+                Hello! I'm Alex. How can we help you today?
+            </p>
+
+            <a href="{% url 'website:services' %}">
+                Explore Our Services
+            </a>
+
+            <a href="#consultation" id="chatConsultation">
+                Book Free Consultation
+            </a>
+
+            <a href="{% url 'website:contact' %}">
+                Contact Our Team
+            </a>
+
+        </div>
+
+    </div>
+
 </section>
 
+
+<!-- ===================================
+     OUR SERVICES
+==================================== -->
+
+<section class="home-services">
+
+    <div class="home-section-heading">
+        <h2>Our Services</h2>
+    </div>
+
+    <div class="home-services-grid">
+
+        {% for service in services %}
+
+        <article class="home-service-card">
+
+            <div class="service-image-wrapper">
+
+                <img src="{% static 'images/' %}{{ service.image }}" alt="{{ service.title }}" loading="lazy">
+
+                <div class="service-frame" aria-hidden="true">
+                    <span class="frame-line frame-top"></span>
+                    <span class="frame-line frame-right"></span>
+                    <span class="frame-line frame-bottom"></span>
+                    <span class="frame-line frame-left"></span>
+                </div>
+
+                <div class="service-hover-overlay">
+
+                    <a href="{% url 'website:services' %}#{{ service.id }}" class="consultation-btn">
+
+                        <span class="consultation-btn-text">
+                            View Details
+                        </span>
+
+                        <span class="consultation-btn-arrow" aria-hidden="true">
+                            &#8250;
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <h3>{{ service.title }}</h3>
+
+            <p>{{ service.description }}</p>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     TRUSTED CLIENTS
+==================================== -->
+
+<section class="trusted-clients">
+
+    <div class="trusted-container">
+
+        <div class="trusted-handshake" aria-hidden="true">
+            🤝
+        </div>
+
+        <div class="trusted-content">
+
+            <h2>Trusted by 500+ Happy Clients Across India</h2>
+
+            <p>
+                From independent homes to large commercial projects,
+                we have successfully delivered spaces that stand strong
+                and inspire confidence.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     WHY CHOOSE US
+==================================== -->
+
+<section class="why-choose-section">
+
+    <div class="home-section-heading">
+
+        <h2>Why Choose Us</h2>
+
+        <p>
+            Comprehensive solutions designed for modern construction projects
+        </p>
+
+    </div>
+
+    <div class="features-grid">
+
+        {% for feature in features %}
+
+        <article class="feature-card">
+
+            <div class="feature-icon">
+                <i class="bi {{ feature.icon }}"></i>
+            </div>
+
+            <h3>{{ feature.title }}</h3>
+
+            <p>{{ feature.description }}</p>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     VIRTUAL REALITY
+==================================== -->
+
+<section class="virtual-reality-section">
+
+    <div class="vr-container">
+
+        <div class="vr-content">
+
+            <h2>Experience Your Project in Virtual Reality</h2>
+
+            <p>
+                Walk through your construction project before it's built.
+                Our VR technology lets you visualize every detail,
+                make changes in real-time, and ensure everything
+                meets your expectations.
+            </p>
+
+            <ul class="vr-benefits">
+
+                <li>Immersive 3D visualization</li>
+                <li>Real-time modifications</li>
+                <li>Multi-user collaboration</li>
+                <li>Cost-saving insights</li>
+
+            </ul>
+
+            <a href="#consultation" class="consultation-btn">
+
+                <span class="consultation-btn-text">
+                    Book Free Consultation
+                </span>
+
+                <span class="consultation-btn-arrow" aria-hidden="true">
+                    &#8250;
+                </span>
+
+            </a>
+
+        </div>
+
+        <div class="vr-visual">
+
+            <img src="{% static 'images/ChatGPT Image Mar 2, 2026, 02_01_01 PM.png' %}"
+                alt="Architectural visualization of a modern apartment building" class="vr-building" loading="lazy">
+
+            <div class="vr-stat active-projects">
+
+                <span>Active Projects</span>
+                <strong>1,247</strong>
+
+            </div>
+
+            <div class="vr-stat satisfaction-rate">
+
+                <span>Satisfaction rate</span>
+                <strong>98%</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     HOW IT WORKS
+==================================== -->
+
+<section class="how-it-works">
+
+    <div class="home-section-heading">
+
+        <h2>How It Works</h2>
+
+        <p>
+            A streamlined process designed for efficiency and transparency
+        </p>
+
+    </div>
+
+    <div class="process-timeline">
+
+        {% for step in process_steps %}
+
+        <article class="process-step {% if forloop.counter|divisibleby:2 %}reverse{% endif %}">
+
+            <div class="process-image">
+
+                <img src="{% static 'images/' %}{{ step.image }}" alt="{{ step.title }}" loading="lazy">
+
+            </div>
+
+            <div class="process-number">
+                {{ forloop.counter }}
+            </div>
+
+            <div class="process-content">
+
+                <h3>{{ step.title }}</h3>
+
+                <p>{{ step.description }}</p>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     TESTIMONIALS
+==================================== -->
+
+<section class="testimonials-section">
+
+    <div class="home-section-heading">
+
+        <h2>What Our Clients Say</h2>
+
+        <p>
+            Trusted by industry leaders across the construction sector
+        </p>
+
+    </div>
+
+    <div class="testimonial-carousel" id="testimonialCarousel" aria-label="Client testimonials">
+
+        <div class="testimonial-viewport">
+
+            <div class="testimonial-track">
+
+                {% for testimonial in testimonials %}
+
+                <article class="testimonial-slide">
+
+                    <div class="testimonial-card">
+
+                        <i class="bi bi-quote testimonial-quote" aria-hidden="true"></i>
+
+                        <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                            ★★★★★
+                        </div>
+
+                        <p class="testimonial-review">
+                            “{{ testimonial.review }}”
+                        </p>
+
+                        <div class="testimonial-client">
+
+                            <img src="{% static 'images/' %}{{ testimonial.image }}" alt="{{ testimonial.name }}"
+                                loading="lazy">
+
+                            <div>
+
+                                <h3>{{ testimonial.name }}</h3>
+
+                                <p>{{ testimonial.project }}</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="testimonial-controls">
+
+            <button type="button" class="testimonial-arrow" id="testimonialPrev" aria-label="Previous testimonial">
+
+                <i class="bi bi-chevron-left"></i>
+
+            </button>
+
+            <div class="testimonial-indicators">
+
+                <button type="button" class="testimonial-dot active" data-index="0" aria-label="Testimonial position 1"
+                    aria-current="true">
+                </button>
+
+                <button type="button" class="testimonial-dot" data-index="1" aria-label="Testimonial position 2"
+                    aria-current="false">
+                </button>
+
+                <button type="button" class="testimonial-dot" data-index="2" aria-label="Testimonial position 3"
+                    aria-current="false">
+                </button>
+
+                <button type="button" class="testimonial-dot" data-index="3" aria-label="Testimonial position 4"
+                    aria-current="false">
+                </button>
+
+            </div>
+
+            <button type="button" class="testimonial-arrow" id="testimonialNext" aria-label="Next testimonial">
+
+                <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="client-statistics">
+
+        <div class="client-stat">
+            <strong>500+</strong>
+            <span>Happy Clients</span>
+        </div>
+
+        <div class="client-stat">
+            <strong>1,200+</strong>
+            <span>Projects Completed</span>
+        </div>
+
+        <div class="client-stat">
+            <strong>98.5%</strong>
+            <span>Satisfaction Rate</span>
+        </div>
+
+        <div class="client-stat">
+            <strong>24/7</strong>
+            <span>Support Available</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     BANKING PARTNERS
+==================================== -->
+
+<section class="banking-section">
+
+    <div class="home-section-heading">
+
+        <h2>Our Banking Partners</h2>
+
+        <p>
+            Helping customers get easy access of home construction loans
+        </p>
+
+    </div>
+
+    <div class="banking-marquee">
+
+        <div class="banking-track">
+
+            <div class="banking-group">
+
+                {% for bank in bank_partners %}
+
+                <div class="bank-card">
+
+                    <img src="{% static 'images/' %}{{ bank.image }}" alt="{{ bank.name }}" loading="lazy">
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="banking-group" aria-hidden="true">
+
+                {% for bank in bank_partners %}
+
+                <div class="bank-card">
+
+                    <img src="{% static 'images/' %}{{ bank.image }}" alt="">
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- ===================================
+     FINAL CONSULTATION CTA
+==================================== -->
+
+<section class="final-cta">
+
+    <div class="final-cta-content">
+
+        <h2>
+            Ready to Transform Your
+            <span>Construction Project?</span>
+        </h2>
+
+        <p>
+            Join hundreds of successful projects built with premium
+            materials, expert guidance, and unmatched reliability.
+            Get started in minutes with our streamlined process.
+        </p>
+
+        <a href="#consultation" class="consultation-btn">
+
+            <span class="consultation-btn-text">
+                Book Free Consultation
+            </span>
+
+            <span class="consultation-btn-arrow" aria-hidden="true">
+                &#8250;
+            </span>
+
+        </a>
+
+        <div class="cta-trust-items">
+
+            <span>ISO Certified</span>
+            <span>Quality Assured</span>
+            <span>Trusted Partner</span>
+
+        </div>
+
+    </div>
+
+    <svg class="cta-curve" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+
+        <path d="M0,0 Q720,190 1440,0 L1440,130 L0,130 Z" fill="#283451">
+        </path>
+
+    </svg>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
 {% endblock %}
