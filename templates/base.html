@@ -33,11 +33,16 @@
     <link rel="stylesheet"
           href="{% static 'css/style.css' %}">
 
+    <link rel="stylesheet"
+          href="{% static 'css/navbar.css' %}">
+
     {% block extra_css %}{% endblock %}
 
 </head>
 
 <body>
+      
+      {% include 'includes/navbar.html' %}
 
     <main>
         {% block content %}

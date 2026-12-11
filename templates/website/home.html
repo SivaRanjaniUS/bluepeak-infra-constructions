@@ -2,19 +2,137 @@
 {% load static %}
 
 {% block title %}
-    Home | BluePeak Infra & Constructions
+Home | BluePeak Infra & Constructions
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
 {% endblock %}
 
 {% block content %}
 
-<section class="container py-5 text-center">
+<!-- Hero Section -->
+<section class="hero-section">
 
-    <h1>BluePeak Infra & Constructions</h1>
+    <div class="hero-container">
 
-    <p>Build Your Future with Confidence</p>
+        <!-- Left Side: Hero Content -->
+        <div class="hero-content">
 
-    <button class="btn btn-warning">
-        Free Consultation
+            <h1>
+                Build Your Future with
+                <span>Confidence</span>
+            </h1>
+
+            <p>
+                Premium construction materials with guaranteed quality checks,
+                price protection, and 24/7 project tracking.
+            </p>
+
+        </div>
+
+        <!-- Right Side: Consultation Form -->
+        <div class="consultation-card" id="consultation">
+
+            <h2>Talk to Our Expert</h2>
+
+            <form id="consultationForm" method="post">
+
+                {% csrf_token %}
+
+                <!-- Name -->
+                <div class="consultation-field">
+                    <input type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name" required>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="consultation-field phone-field">
+
+                    <span class="phone-prefix">
+
+    <img src="{% static 'images/india-flag.svg' %}"
+         alt="India"
+         class="indian-flag">
+
+    +91-
+
+</span>
+
+                    <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number"
+                        autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" required>
+
+                </div>
+
+                <!-- Project Type -->
+                <div class="consultation-field">
+
+                    <label for="projectType">
+                        Project Type
+                    </label>
+
+                    <select id="projectType" name="project_type" required>
+
+                        <option value="" disabled selected>
+                            Select type
+                        </option>
+
+                        <option value="Residential">Residential</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Renovation">Renovation</option>
+                        <option value="Interior">Interior</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Location -->
+                <div class="consultation-field">
+
+                    <label for="location">
+                        Location
+                    </label>
+
+                    <select id="location" name="location" required>
+
+                        <option value="Chennai" selected>Chennai</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi NCR">Delhi NCR</option>
+                        <option value="Other Cities">Other Cities</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Submit Button -->
+                <div class="consultation-submit">
+
+                    <button type="submit" class="consultation-btn">
+
+                        <span class="consultation-btn-text">
+                            Book Free Consultation
+                        </span>
+
+                        <span class="consultation-btn-arrow" aria-hidden="true">
+                            &#8250;
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Chatbot Launcher -->
+    <button type="button" class="chatbot-launcher" aria-label="Chat with Alex">
+
+        <img src="{% static 'images/chatbot.png' %}" alt="Alex chatbot">
+
     </button>
 
 </section>
