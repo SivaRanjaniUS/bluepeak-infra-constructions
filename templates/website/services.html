@@ -1,11 +1,399 @@
+
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Services | BluePeak Infra & Constructions
+Services | BluePeak Infra & Constructions
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
 {% endblock %}
 
 {% block content %}
-    <section class="container py-5">
-        <h1>Our Services</h1>
+
+<div class="services-page">
+
+    <!-- ===================================
+         HERO BANNER
+    ==================================== -->
+
+    <section class="services-hero">
+
+        <div class="services-hero-content">
+
+            <h1>Building Excellence Across Every Project</h1>
+
+            <p>
+                At BluePeak Infra & Constructions, we provide
+                end-to-end construction solutions — from planning
+                and design to execution and handover. Our structured
+                process, expert team, and strict quality standards
+                ensure reliable and lasting results.
+            </p>
+
+        </div>
+
     </section>
+
+
+    <!-- ===================================
+         SERVICES LIST
+    ==================================== -->
+
+    <section class="services-list">
+
+
+        <!-- 1. RESIDENTIAL CONSTRUCTION -->
+
+        <article class="service-detail-row" id="residential">
+
+            <div class="service-detail-image">
+
+                <img src="{% static 'images/c1.png' %}"
+                     alt="Residential construction">
+
+                <div class="service-dark-overlay"></div>
+                <div class="service-white-frame"></div>
+                <div class="service-white-overlay"></div>
+
+            </div>
+
+            <div class="service-detail-content">
+
+                <h2>Residential Construction</h2>
+
+                <h3>Crafting Homes That Last Generations</h3>
+
+                <p>
+                    We build independent houses, villas, duplex
+                    homes, and apartment units with superior
+                    quality materials and precision engineering.
+                </p>
+
+                <h4>What We Offer:</h4>
+
+                <ul>
+                    <li>Custom architectural design</li>
+                    <li>Structural engineering & foundation work</li>
+                    <li>Premium material sourcing</li>
+                    <li>440+ stage-wise quality checks</li>
+                    <li>On-time project delivery</li>
+                    <li>Transparent cost estimation</li>
+                </ul>
+
+                <a href="{% url 'website:contact' %}"
+                   class="services-action-btn">
+
+                    <span>Get Free Consultation</span>
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- 2. COMMERCIAL CONSTRUCTION -->
+
+        <article class="service-detail-row service-row-reverse"
+                 id="commercial">
+
+            <div class="service-detail-image">
+
+                <img src="{% static 'images/c2.png' %}"
+                     alt="Commercial construction">
+
+                <div class="service-dark-overlay"></div>
+                <div class="service-white-frame"></div>
+                <div class="service-white-overlay"></div>
+
+            </div>
+
+            <div class="service-detail-content">
+
+                <h2>Commercial Construction</h2>
+
+                <h3>Smart Infrastructure for Growing Businesses</h3>
+
+                <p>
+                    From office buildings to retail spaces and
+                    warehouses, we construct durable and scalable
+                    commercial structures.
+                </p>
+
+                <h4>What We Offer:</h4>
+
+                <ul>
+                    <li>Office complexes</li>
+                    <li>Retail & showroom spaces</li>
+                    <li>Industrial buildings</li>
+                    <li>Structural steel construction</li>
+                    <li>Compliance & safety approvals</li>
+                    <li>Project timeline management</li>
+                </ul>
+
+                <a href="{% url 'website:contact' %}"
+                   class="services-action-btn">
+
+                    <span>Discuss Your Project</span>
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- 3. MAINTENANCE SERVICES -->
+
+        <article class="service-detail-row" id="maintenance">
+
+            <div class="service-detail-image">
+
+                <img src="{% static 'images/c3.png' %}"
+                     alt="Maintenance services">
+
+                <div class="service-dark-overlay"></div>
+                <div class="service-white-frame"></div>
+                <div class="service-white-overlay"></div>
+
+            </div>
+
+            <div class="service-detail-content">
+
+                <h2>Maintenance Services</h2>
+
+                <h3>Protecting Your Investment</h3>
+
+                <p>
+                    We provide ongoing maintenance solutions
+                    to keep your property safe, functional,
+                    and efficient.
+                </p>
+
+                <h4>What We Offer:</h4>
+
+                <ul>
+                    <li>Electrical & plumbing repairs</li>
+                    <li>Structural inspections</li>
+                    <li>Waterproofing solutions</li>
+                    <li>Annual Maintenance Contracts (AMC)</li>
+                    <li>Emergency repair support</li>
+                </ul>
+
+                <a href="{% url 'website:contact' %}"
+                   class="services-action-btn">
+
+                    <span>Request Maintenance</span>
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- 4. INTERIOR PLANNING & DESIGNING -->
+
+        <article class="service-detail-row service-row-reverse"
+                 id="interior">
+
+            <div class="service-detail-image">
+
+                <img src="{% static 'images/c4.png' %}"
+                     alt="Interior planning and designing">
+
+                <div class="service-dark-overlay"></div>
+                <div class="service-white-frame"></div>
+                <div class="service-white-overlay"></div>
+
+            </div>
+
+            <div class="service-detail-content">
+
+                <h2>Interior Planning & Designing</h2>
+
+                <h3>Designed for Comfort & Functionality</h3>
+
+                <p>
+                    Our interior experts transform empty spaces
+                    into beautiful, functional environments
+                    tailored to your lifestyle or business needs.
+                </p>
+
+                <h4>What We Offer:</h4>
+
+                <ul>
+                    <li>3D interior visualization</li>
+                    <li>Modular kitchen & wardrobe design</li>
+                    <li>False ceiling & lighting design</li>
+                    <li>Space optimization planning</li>
+                    <li>Material & finish selection</li>
+                </ul>
+
+                <a href="{% url 'website:contact' %}"
+                   class="services-action-btn">
+
+                    <span>Start Designing</span>
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- 5. RENOVATION & REMODELING -->
+
+        <article class="service-detail-row" id="renovation">
+
+            <div class="service-detail-image">
+
+                <img src="{% static 'images/c5.png' %}"
+                     alt="Renovation and remodeling">
+
+                <div class="service-dark-overlay"></div>
+                <div class="service-white-frame"></div>
+                <div class="service-white-overlay"></div>
+
+            </div>
+
+            <div class="service-detail-content">
+
+                <h2>Renovation & Remodeling</h2>
+
+                <h3>Revive, Redesign, Reimagine</h3>
+
+                <p>
+                    Upgrade your existing property with modern
+                    layouts, structural enhancements, and
+                    fresh aesthetics.
+                </p>
+
+                <h4>What We Offer:</h4>
+
+                <ul>
+                    <li>Structural strengthening</li>
+                    <li>Layout modifications</li>
+                    <li>Exterior façade upgrade</li>
+                    <li>Interior remodeling</li>
+                    <li>Budget-friendly renovation plans</li>
+                </ul>
+
+                <a href="{% url 'website:contact' %}"
+                   class="services-action-btn">
+
+                    <span>Plan Your Renovation</span>
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- 6. ARCHITECTURAL PLANS & APPROVALS -->
+
+        <article class="service-detail-row service-row-reverse"
+                 id="architectural">
+
+            <div class="service-detail-image">
+
+                <img src="{% static 'images/c6.png' %}"
+                     alt="Architectural plans and approvals">
+
+                <div class="service-dark-overlay"></div>
+                <div class="service-white-frame"></div>
+                <div class="service-white-overlay"></div>
+
+            </div>
+
+            <div class="service-detail-content">
+
+                <h2>Architectural Plans & Approvals</h2>
+
+                <h3>Precision Planning for Perfect Execution</h3>
+
+                <p>
+                    Our architects create detailed technical
+                    drawings and handle required approvals
+                    to ensure smooth project execution.
+                </p>
+
+                <h4>What We Offer:</h4>
+
+                <ul>
+                    <li>Architectural blueprints</li>
+                    <li>Structural drawings</li>
+                    <li>3D elevation designs</li>
+                    <li>Vastu planning (optional)</li>
+                    <li>Government approvals & documentation</li>
+                </ul>
+
+                <a href="{% url 'website:contact' %}"
+                   class="services-action-btn">
+
+                    <span>Get Architectural Plan</span>
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- ===================================
+         BOTTOM CONSULTATION BANNER
+    ==================================== -->
+
+    <section class="services-cta">
+
+        <div class="services-cta-background"></div>
+
+        <div class="services-cta-content">
+
+            <h2>Ready to Build with Confidence?</h2>
+
+            <p>
+                Partner with BluePeak Infra & Constructions
+                and experience structured planning, quality
+                execution, and timely delivery.
+            </p>
+
+            <a href="{% url 'website:contact' %}"
+               class="services-action-btn services-cta-btn">
+
+                <span>Book Free Consultation Today</span>
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <div class="services-trust-indicators">
+
+                <span>ISO Certified</span>
+                <span>Quality Assured</span>
+                <span>Trusted Partner</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'js/services.js' %}"></script>
 {% endblock %}

@@ -1,0 +1,710 @@
+
+/* ===================================
+   BLUEPEAK SERVICES PAGE
+=================================== */
+
+.services-page {
+    width: 100%;
+    overflow: hidden;
+    background: var(--white);
+    color: var(--black);
+}
+
+
+/* ===================================
+   HERO BANNER
+=================================== */
+
+.services-page .services-hero {
+
+    /* Provisional banner image */
+    background-image:
+        linear-gradient(
+            rgba(15, 23, 42, 0.65),
+            rgba(15, 23, 42, 0.65)
+        ),
+        url("../images/services-banner.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    min-height: 20vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 24px;
+    text-align: center;
+}
+
+.services-page .services-hero-content {
+    width: 100%;
+    max-width: 900px;
+}
+
+.services-page .services-hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 3.3vw, 52px);
+    font-weight: 500;
+    color: var(--secondary-yellow);
+    margin-bottom: 22px;
+}
+
+.services-page .services-hero p {
+    font-size: clamp(14px, 1.1vw, 17px);
+    line-height: 1.65;
+    color: var(--white);
+    margin: 0 auto;
+    max-width: 850px;
+}
+
+
+/* ===================================
+   SERVICES LIST
+=================================== */
+
+.services-page .services-list {
+
+    width: 88%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 50px 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3.4vw;
+}
+
+
+/* ===================================
+   INDIVIDUAL SERVICE ROW
+=================================== */
+
+.services-page .service-detail-row {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 0.9fr);
+
+    align-items: stretch;
+    gap: 5vw;
+
+    scroll-margin-top: 30px;
+}
+
+.services-page .service-row-reverse {
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+}
+
+.services-page .service-row-reverse
+.service-detail-image {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.services-page .service-row-reverse
+.service-detail-content {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+/* ===================================
+   SERVICE IMAGE
+=================================== */
+
+.services-page .service-detail-image {
+
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1.465;
+
+    border-radius: 10px;
+    overflow: hidden;
+
+    align-self: center;
+    isolation: isolate;
+}
+
+.services-page .service-detail-image img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* ===================================
+   DARK CURTAIN OVERLAY
+
+   Opens horizontally from center.
+   Closes horizontally toward center.
+=================================== */
+
+.services-page .service-dark-overlay {
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    transform: scaleX(0);
+    transform-origin: center;
+
+    transition: transform 650ms ease-in-out;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+.services-page .service-detail-image.is-hovered
+.service-dark-overlay {
+    transform: scaleX(1);
+}
+
+
+/* ===================================
+   WHITE RECTANGULAR FRAME
+=================================== */
+
+.services-page .service-white-frame {
+
+    position: absolute;
+
+    inset: 4.5% 3.7% 5.5%;
+
+    border: 2.5px solid #ffffff;
+
+    opacity: 0;
+    transform: scaleX(0);
+
+    transform-origin: center;
+
+    transition:
+        transform 650ms ease-in-out,
+        opacity 180ms ease;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.services-page .service-detail-image.is-hovered
+.service-white-frame {
+
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+
+/* ===================================
+   WHITE EXIT OVERLAY
+
+   Closes vertically from top and
+   bottom toward the center.
+=================================== */
+
+.services-page .service-white-overlay {
+
+    position: absolute;
+
+    inset: 4.5% 3.7% 5.5%;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    opacity: 0;
+    transform: scaleY(0);
+
+    transform-origin: center;
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+.services-page .service-detail-image.is-leaving
+.service-white-frame {
+
+    animation: services-frame-close
+        650ms ease-in-out both;
+}
+
+.services-page .service-detail-image.is-leaving
+.service-white-overlay {
+
+    animation: services-white-close
+        650ms ease-in-out both;
+}
+
+
+/* ===================================
+   EXIT ANIMATION KEYFRAMES
+=================================== */
+
+@keyframes services-frame-close {
+
+    0% {
+        opacity: 1;
+        transform: scaleX(1) scaleY(1);
+    }
+
+    80% {
+        opacity: 1;
+        transform: scaleX(1) scaleY(0.015);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scaleX(1) scaleY(0);
+    }
+}
+
+@keyframes services-white-close {
+
+    0% {
+        opacity: 0.35;
+        transform: scaleY(1);
+    }
+
+    75% {
+        opacity: 0.85;
+        transform: scaleY(0.015);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+}
+
+
+/* ===================================
+   SERVICE TEXT CONTENT
+=================================== */
+
+.services-page .service-detail-content {
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+}
+
+.services-page .service-detail-content h2 {
+
+    font-family: var(--font-body);
+    font-size: clamp(21px, 1.7vw, 29px);
+    font-weight: 600;
+
+    color: var(--black);
+
+    margin: 0 0 20px;
+    line-height: 1.35;
+}
+
+.services-page .service-detail-content h3 {
+
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.12vw, 18px);
+    font-weight: 600;
+
+    margin: 0 0 24px;
+    line-height: 1.5;
+}
+
+.services-page .service-detail-content p {
+
+    font-size: clamp(13px, 1vw, 16px);
+    line-height: 1.8;
+
+    margin: 0 0 24px;
+}
+
+.services-page .service-detail-content h4 {
+
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.12vw, 18px);
+    font-weight: 600;
+
+    margin: 0 0 24px;
+}
+
+
+/* ===================================
+   SERVICE OFFER LIST
+=================================== */
+
+.services-page .service-detail-content ul {
+
+    list-style: none;
+
+    padding: 0;
+    margin: 0 0 26px;
+}
+
+.services-page .service-detail-content li {
+
+    position: relative;
+
+    padding-left: 20px;
+
+    font-size: clamp(13px, 1vw, 16px);
+    line-height: 1.75;
+}
+
+.services-page .service-detail-content li::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0.62em;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    background: var(--secondary);
+}
+
+
+/* ===================================
+   CONSULTATION BUTTONS
+=================================== */
+
+.services-page .services-action-btn {
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 4px;
+
+    border-radius: 50px;
+
+    background: var(--secondary);
+    color: var(--black);
+
+    font-family: var(--font-body);
+    font-size: clamp(14px, 1.1vw, 17px);
+    font-weight: 400;
+
+    text-decoration: none;
+
+    transition: background-color 200ms ease;
+}
+
+.services-page .service-detail-content
+.services-action-btn {
+
+    margin-top: auto;
+}
+
+.services-page .services-action-btn span {
+
+    display: block;
+
+    min-width: 195px;
+
+    padding: 6px 20px;
+
+    background: var(--white);
+    border-radius: 50px;
+
+    text-align: center;
+}
+
+.services-page .services-action-btn i {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    flex-shrink: 0;
+
+    font-size: 16px;
+    color: var(--white);
+}
+
+.services-page .services-action-btn:hover {
+
+    background: #e58e00;
+    color: var(--black);
+}
+
+.services-page .services-action-btn:focus-visible {
+
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+
+/* ===================================
+   BOTTOM CONSULTATION BANNER
+=================================== */
+
+.services-page .services-cta {
+
+    position: relative;
+
+    min-height: 34vw;
+
+    background: #26314c;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 5.8vw 24px 11vw;
+}
+
+
+/* Curved background image */
+
+.services-page .services-cta-background {
+
+    position: absolute;
+
+    inset: 0 0 2.6vw;
+
+    /* Provisional consultation banner image */
+    background-image:
+        linear-gradient(
+            rgba(15, 23, 42, 0.68),
+            rgba(15, 23, 42, 0.68)
+        ),
+        url("../images/consultation-banner.png");
+
+    background-size: cover;
+    background-position: center;
+
+    clip-path: ellipse(85% 100% at 50% 0%);
+
+    z-index: -1;
+}
+
+.services-page .services-cta-content {
+
+    width: 100%;
+    max-width: 780px;
+}
+
+.services-page .services-cta h2 {
+
+    font-family: var(--font-heading);
+    font-size: clamp(27px, 2.3vw, 38px);
+    font-weight: 500;
+
+    color: var(--secondary-yellow);
+
+    margin-bottom: 20px;
+}
+
+.services-page .services-cta p {
+
+    font-size: clamp(14px, 1.1vw, 17px);
+    line-height: 1.65;
+
+    color: var(--white);
+
+    max-width: 700px;
+
+    margin: 0 auto 28px;
+}
+
+.services-page .services-cta-btn span {
+
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.services-page .services-cta-btn i {
+
+    width: 46px;
+}
+
+
+/* ===================================
+   TRUST INDICATORS
+=================================== */
+
+.services-page .services-trust-indicators {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 28px;
+
+    margin-top: 24px;
+
+    color: var(--white);
+    font-size: clamp(13px, 1.1vw, 17px);
+}
+
+.services-page .services-trust-indicators span {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.services-page .services-trust-indicators
+span::before {
+
+    content: "";
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--secondary);
+    border-radius: 50%;
+}
+
+
+/* ===================================
+   TABLET RESPONSIVENESS
+=================================== */
+
+@media (max-width: 991.98px) {
+
+    .services-page .services-hero {
+        min-height: 260px;
+    }
+
+    .services-page .services-list {
+        width: 90%;
+        padding: 40px 0;
+        gap: 40px;
+    }
+
+    .services-page .service-detail-row,
+    .services-page .service-row-reverse {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        gap: 30px;
+    }
+
+    .services-page .service-detail-content h2 {
+        margin-bottom: 14px;
+    }
+
+    .services-page .service-detail-content h3,
+    .services-page .service-detail-content h4,
+    .services-page .service-detail-content p {
+        margin-bottom: 16px;
+    }
+
+    .services-page .services-cta {
+        min-height: 380px;
+        padding: 60px 24px 100px;
+    }
+}
+
+
+/* ===================================
+   MOBILE RESPONSIVENESS
+=================================== */
+
+@media (max-width: 767.98px) {
+
+    .services-page .services-hero {
+
+        min-height: 280px;
+        padding: 40px 20px;
+    }
+
+    .services-page .services-hero h1 {
+        font-size: 32px;
+    }
+
+    .services-page .services-list {
+
+        width: 100%;
+        padding: 30px 20px 40px;
+        gap: 42px;
+    }
+
+    .services-page .service-detail-row,
+    .services-page .service-row-reverse {
+
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .services-page .service-detail-image {
+
+        aspect-ratio: 1.465;
+        border-radius: 8px;
+    }
+
+    .services-page .service-detail-content h2 {
+        font-size: 23px;
+    }
+
+    .services-page .service-detail-content p,
+    .services-page .service-detail-content li {
+        font-size: 14px;
+    }
+
+    .services-page .services-action-btn span {
+        min-width: 0;
+    }
+
+    .services-page .services-cta {
+
+        min-height: 400px;
+        padding: 50px 20px 100px;
+    }
+
+    .services-page .services-cta-background {
+
+        inset: 0 0 20px;
+        clip-path: ellipse(120% 100% at 50% 0%);
+    }
+
+    .services-page .services-trust-indicators {
+        gap: 12px 20px;
+    }
+}
+
+
+/* ===================================
+   REDUCED MOTION ACCESSIBILITY
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .services-page .service-dark-overlay,
+    .services-page .service-white-frame,
+    .services-page .service-white-overlay {
+
+        animation: none !important;
+        transition: none !important;
+    }
+}
