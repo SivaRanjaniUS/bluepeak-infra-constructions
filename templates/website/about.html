@@ -1,11 +1,275 @@
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}
-    About | BluePeak Infra & Constructions
+{% block title %}About | BluePeak Infra & Constructions{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
 {% endblock %}
 
 {% block content %}
-    <section class="container py-5">
-        <h1>About Us</h1>
-    </section>
+
+<!-- Hero Banner -->
+<section class="about-hero">
+    <div class="about-hero-content">
+        <h1>Building Landmarks. Delivering Excellence.</h1>
+        <p>
+            At BluePeak Infra & Constructions, every project reflects our
+            commitment to quality, transparency, and timely delivery.
+            Explore our completed and ongoing projects across residential
+            and commercial sectors.
+        </p>
+    </div>
+</section>
+
+<!-- Statistics -->
+<section class="about-statistics">
+
+    <div class="about-stat-card">
+        <h2>500+</h2>
+        <p>Happy Clients</p>
+    </div>
+
+    <div class="about-stat-card">
+        <h2>1,200+</h2>
+        <p>Projects Completed</p>
+    </div>
+
+    <div class="about-stat-card">
+        <h2>98.5%</h2>
+        <p>Satisfaction Rate</p>
+    </div>
+
+    <div class="about-stat-card">
+        <h2>24/7</h2>
+        <p>Support Available</p>
+    </div>
+
+</section>
+
+<!-- Our Story -->
+<section class="about-story">
+
+    <div class="about-story-content">
+        <h2>Our Story</h2>
+
+        <p>
+            BluePeak Infra & Constructions was founded with a clear
+            mission — to bring transparency, quality, and reliability
+            into the construction industry. What began as a small team
+            of dedicated engineers and designers has grown into a
+            trusted partner for residential and commercial projects,
+            delivering structured planning, transparent pricing, and
+            strict quality control at every stage. Over the years, we
+            have successfully completed hundreds of projects, introduced
+            advanced 3D design and VR walkthrough experiences, and built
+            long-lasting relationships based on trust and performance.
+            At BluePeak, we don’t just construct buildings — we create
+            strong foundations for dreams, businesses, and future
+            generations.
+        </p>
+    </div>
+
+    <div class="about-story-images">
+
+        <img
+            class="story-team-image"
+            src="{% static 'images/about-story-team.png' %}"
+            alt="BluePeak construction team"
+        >
+
+        <img
+            class="story-office-image"
+            src="{% static 'images/about-story-office.png' %}"
+            alt="BluePeak office consultation"
+        >
+
+    </div>
+
+</section>
+
+<!-- Mission and Vision -->
+<section class="about-mission-vision">
+
+    <article class="about-mission">
+        <img
+            src="{% static 'images/Mission-PNG-Clipart-Background.png' %}"
+            alt=""
+        >
+
+        <h3>Mission</h3>
+
+        <p>
+            To deliver high-quality residential and commercial
+            construction services with transparency, precision, and
+            timely execution. We are committed to maintaining strict
+            quality standards, fair pricing, and structured project
+            management to ensure complete customer satisfaction at
+            every stage.
+        </p>
+    </article>
+
+    <article class="about-vision">
+        <img
+            src="{% static 'images/ec470275507757cef73993b78b1027c4.jpg' %}"
+            alt=""
+        >
+
+        <h3>Vision</h3>
+
+        <p>
+            To become a trusted and leading construction brand known
+            for innovation, reliability, and excellence in engineering
+            — building spaces that stand strong, inspire confidence,
+            and create lasting value for generations.
+        </p>
+    </article>
+
+</section>
+
+<!-- Core Values -->
+<section class="about-values">
+
+    <h2>Our Core Values</h2>
+
+    <div class="about-values-grid">
+
+        <article class="about-value-card">
+            <img src="{% static 'images/images.png' %}" alt="">
+            <h3>Integrity</h3>
+            <p>
+                We maintain complete transparency in pricing,
+                communication, and project execution to build
+                lasting trust.
+            </p>
+        </article>
+
+        <article class="about-value-card">
+            <img
+                src="{% static 'images/premium-certified-quality-stamp_78370-1800.avif' %}"
+                alt=""
+            >
+            <h3>Quality</h3>
+            <p>
+                Strict quality checks and premium materials ensure
+                every structure is strong, safe, and durable.
+            </p>
+        </article>
+
+        <article class="about-value-card">
+            <img src="{% static 'images/11320141.png' %}" alt="">
+            <h3>Commitment</h3>
+            <p>
+                We are dedicated to delivering projects on time
+                while maintaining the highest construction standards.
+            </p>
+        </article>
+
+        <article class="about-value-card">
+            <img src="{% static 'images/1083501.png' %}" alt="">
+            <h3>Customer Focus</h3>
+            <p>
+                We design and build every project around our
+                client’s vision, needs, and long-term satisfaction.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- Meet Our Team -->
+<section class="about-team">
+
+    <h2>Meet Our Team</h2>
+    <p class="about-team-subtitle">
+        Experienced professionals dedicated to your success
+    </p>
+
+    <div class="about-team-grid">
+
+        <article class="about-team-member">
+            <div class="about-team-photo">
+                <img
+                    src="{% static 'images/P1.png' %}"
+                    alt="Robert Anderson"
+                >
+            </div>
+            <h3>Robert Anderson</h3>
+            <p>Chief Executive Officer</p>
+        </article>
+
+        <article class="about-team-member">
+            <div class="about-team-photo">
+                <img
+                    src="{% static 'images/p2.png' %}"
+                    alt="Jennifer Martinez"
+                >
+            </div>
+            <h3>Jennifer Martinez</h3>
+            <p>Head of Design</p>
+        </article>
+
+        <article class="about-team-member">
+            <div class="about-team-photo">
+                <img
+                    src="{% static 'images/p3.png' %}"
+                    alt="Michael Thompson"
+                >
+            </div>
+            <h3>Michael Thompson</h3>
+            <p>Project Manager</p>
+        </article>
+
+        <article class="about-team-member">
+            <div class="about-team-photo">
+                <img
+                    src="{% static 'images/p4.png' %}"
+                    alt="Sarah Williams"
+                >
+            </div>
+            <h3>Sarah Williams</h3>
+            <p>Head of Design</p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- Consultation Banner -->
+<section class="about-consultation">
+
+    <div class="about-consultation-background"></div>
+
+    <div class="about-consultation-content">
+
+        <h2>Join Our Growing Family</h2>
+
+        <p>
+            Be part of a team that's building the future of construction
+        </p>
+
+        <a
+            href="{% url 'website:contact' %}#consultation"
+            class="about-cta"
+        >
+            <span class="about-cta-text">
+                Book Free Consultation Today
+            </span>
+
+            <span class="about-cta-arrow" aria-hidden="true">
+                &#8250;
+            </span>
+        </a>
+
+        <div class="about-trust-items">
+            <span>ISO Certified</span>
+            <span>Quality Assured</span>
+            <span>Trusted Partner</span>
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}
