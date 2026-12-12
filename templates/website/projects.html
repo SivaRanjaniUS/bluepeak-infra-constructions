@@ -1,11 +1,173 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Projects | BluePeak Infra & Constructions
+Projects | BluePeak Infra & Constructions
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/projects.css' %}">
 {% endblock %}
 
 {% block content %}
-    <section class="container py-5">
-        <h1>Our Projects</h1>
-    </section>
+
+<!-- PROJECTS HERO BANNER -->
+
+<section class="projects-hero">
+
+    <div class="projects-hero-content">
+
+        <h1>Building Landmarks. Delivering Excellence.</h1>
+
+        <p>
+            At BluePeak Infra & Constructions, every project reflects
+            our commitment to quality, transparency, and timely
+            delivery. Explore our completed and ongoing projects
+            across residential and commercial sectors.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS LISTING -->
+
+<section class="projects-section">
+
+    <div class="projects-container">
+
+        <!-- Category Filters -->
+
+        <div class="project-filters">
+
+            {% for category in categories %}
+
+            <button
+                type="button"
+                class="project-filter {% if category.id == 'all' %}active{% endif %}"
+                data-category="{{ category.id }}"
+                aria-pressed="{% if category.id == 'all' %}true{% else %}false{% endif %}">
+
+                {{ category.label }}
+
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Project Cards -->
+
+        <div class="projects-grid" id="projectsGrid">
+
+            {% for project in projects %}
+
+            <article
+                class="project-card"
+                data-category="{{ project.category }}">
+
+                <img
+                    class="project-card-image"
+                    src="{% static 'images/' %}{{ project.image }}"
+                    alt="{{ project.title }}"
+                    loading="lazy">
+
+                <div class="project-card-content">
+
+                    <h2>{{ project.title }}</h2>
+
+                    <p>
+                        {{ project.location }} | {{ project.area }}
+                    </p>
+
+                    <a
+                        class="project-view-link"
+                        href="{% url 'website:project_detail' project.slug %}">
+
+                        View Project
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Empty State -->
+
+        <div
+            class="projects-empty"
+            id="projectsEmpty"
+            role="status"
+            hidden>
+
+            <p id="projectsEmptyMessage">
+                No projects available in this category.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONSULTATION BANNER -->
+
+<section class="projects-consultation">
+
+    <div class="projects-consultation-image">
+
+        <div class="projects-consultation-content">
+
+            <h2>Ready to Build with Confidence?</h2>
+
+            <p>
+                Partner with BluePeak Infra & Constructions and
+                experience structured planning, quality execution,
+                and timely delivery.
+            </p>
+
+            <a
+                href="{% url 'website:contact' %}"
+                class="consultation-btn">
+
+                <span class="consultation-btn-text">
+                    Book Free Consultation Today
+                </span>
+
+                <span class="consultation-btn-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                </span>
+
+            </a>
+
+            <div class="projects-trust-badges">
+
+                <span>ISO Certified</span>
+                <span>Quality Assured</span>
+                <span>Trusted Partner</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{% static 'js/projects.js' %}"></script>
+
 {% endblock %}

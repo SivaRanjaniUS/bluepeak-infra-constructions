@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ project.title }} | BluePeak Infra & Constructions
+{% endblock %}
+
+{% block extra_css %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'css/project_detail.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="project-detail-section">
+
+    <div class="project-detail-container">
+
+        <!-- Back Navigation -->
+
+        <a
+            href="{% url 'website:projects' %}"
+            class="project-detail-back">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back to Projects
+
+        </a>
+
+
+        <div class="project-detail-layout">
+
+            <!-- Project Information -->
+
+            <div class="project-detail-information">
+
+                <h1>{{ project.title }}</h1>
+
+                <div class="project-detail-meta">
+
+                    {% if project.type %}
+
+                    <p>
+                        <strong>Type:</strong>
+                        {{ project.type }}
+                    </p>
+
+                    {% endif %}
+
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ project.location }}
+                    </p>
+
+
+                    <p>
+                        <strong>Size:</strong>
+                        {{ project.area }}
+                    </p>
+
+
+                    {% if project.status %}
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ project.status }}
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                {% if project.description %}
+
+                <p class="project-detail-description">
+
+                    {{ project.description }}
+
+                </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Project Image -->
+
+            <div class="project-detail-image">
+
+                <img
+                    src="{% static 'images/' %}{{ project.image }}"
+                    alt="{{ project.title }}">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.http import Http404
 from django.contrib import messages
 from django.urls import reverse
 
@@ -188,6 +189,96 @@ BANK_PARTNERS = [
     {'name': 'Basic', 'image': 'basic.webp'},
 ]
 
+PROJECT_CATEGORIES = [
+    {'id': 'all', 'label': 'All'},
+    {'id': 'residential', 'label': 'Residential'},
+    {'id': 'commercial', 'label': 'Commercial'},
+    {'id': 'interior', 'label': 'Interior'},
+    {'id': 'renovation', 'label': 'Renovation'},
+]
+
+
+PROJECTS = [
+    {
+        'slug': 'lakeview-villa',
+        'title': 'Lakeview Villa – Chennai',
+        'category': 'residential',
+        'location': 'Chennai',
+        'area': '3,200 Sq.ft',
+        'image': 'pr1.png',
+        'type': '',
+        'status': '',
+        'description': '',
+    },
+    {
+        'slug': 'metro-business-hub',
+        'title': 'Metro Business Hub – Bangalore',
+        'category': 'commercial',
+        'location': 'Bangalore',
+        'area': '12,000 Sq.ft',
+        'image': 'pr2.png',
+        'type': 'Commercial Office Space',
+        'status': 'Completed',
+        'description': (
+            'A multi-floor commercial office building '
+            'with modern glass façade and efficient '
+            'workspace planning.'
+        ),
+    },
+    {
+        'slug': 'green-meadows-residence',
+        'title': 'Green Meadows Residence',
+        'category': 'residential',
+        'location': 'Coimbatore',
+        'area': '2,400 Sq.ft',
+        'image': 'pr3.png',
+        'type': 'Independent Home',
+        'status': 'Completed',
+        'description': (
+            'A contemporary independent home built '
+            'with vastu-compliant design and premium '
+            'materials.'
+        ),
+    },
+    {
+        'slug': 'skyline-retail-plaza',
+        'title': 'Skyline Retail Plaza',
+        'category': 'commercial',
+        'location': 'Hyderabad',
+        'area': '8,500 Sq.ft',
+        'image': 'pr4.png',
+        'type': '',
+        'status': '',
+        'description': '',
+    },
+    {
+        'slug': 'heritage-home-renovation',
+        'title': 'Heritage Home Renovation',
+        'category': 'renovation',
+        'location': 'Chennai',
+        'area': '1,800 Sq.ft',
+        'image': 'pr5.png',
+        'type': 'Renovation Project',
+        'status': 'Completed',
+        'description': (
+            'Complete structural upgrade and interior '
+            'transformation of a 15-year-old house '
+            'into a modern living space.'
+        ),
+    },
+    {
+        'slug': 'palm-grove-apartments',
+        'title': 'Palm Grove Apartments',
+        'category': 'residential',
+        'location': 'Trichy',
+        'area': '15,000 Sq.ft',
+        'image': 'pr6.png',
+        'type': '',
+        'status': '',
+        'description': '',
+    },
+]
+
 
 def home(request):
 
@@ -229,7 +320,41 @@ def services(request):
 
 
 def projects(request):
-    return render(request, 'website/projects.html')
+
+    context = {
+        'projects': PROJECTS,
+        'categories': PROJECT_CATEGORIES,
+    }
+
+    return render(
+        request,
+        'website/projects.html',
+        context
+    )
+
+
+def project_detail(request, slug):
+
+    project = next(
+        (
+            item for item in PROJECTS
+            if item['slug'] == slug
+        ),
+        None
+    )
+
+    if project is None:
+        raise Http404('Project not found')
+
+    context = {
+        'project': project,
+    }
+
+    return render(
+        request,
+        'website/project_detail.html',
+        context
+    )
 
 
 def about(request):
