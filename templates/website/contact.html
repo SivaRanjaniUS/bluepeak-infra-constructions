@@ -1,11 +1,371 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Contact | BluePeak Infra & Constructions
+Contact | BluePeak Infra & Constructions
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
 {% endblock %}
 
 {% block content %}
-    <section class="container py-5">
-        <h1>Our Contact Information</h1>
-    </section>
+
+<!-- Hero Banner -->
+
+<section class="contact-hero">
+
+    <div class="contact-hero-content">
+
+        <h1>Let’s Build Something Great Together</h1>
+
+        <p>
+            Have a project in mind? Get in touch with BluePeak Infra
+            & Constructions today. Our experts are ready to guide
+            you from planning to completion.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Contact Information and Form -->
+
+<section class="contact-main">
+
+    <!-- Left Section -->
+
+    <div class="contact-information">
+
+        <h2>
+            We’re here to <span>help,<br> anytime</span>
+        </h2>
+
+        <div class="contact-card-grid">
+
+            <!-- Office Address -->
+
+            <article class="contact-info-card">
+
+                <img
+                    src="{% static 'images/contact-location.png' %}"
+                    alt=""
+                >
+
+                <div>
+                    <h3>Office Address</h3>
+
+                    <p>
+                        BluePeak Infra &<br>
+                        Constructions<br>
+                        Chennai, Tamil Nadu, India
+                    </p>
+                </div>
+
+            </article>
+
+
+            <!-- Phone Number -->
+
+            <article class="contact-info-card">
+
+                <img
+                    src="{% static 'images/contact-phone.png' %}"
+                    alt=""
+                >
+
+                <div>
+                    <h3>Phone Number</h3>
+
+                    <p>
+                        +1 (555) 123-4567<br>
+                        +1 (555) 987-6543
+                    </p>
+                </div>
+
+            </article>
+
+
+            <!-- Email Address -->
+
+            <article class="contact-info-card">
+
+                <img
+                    src="{% static 'images/contact-email.png' %}"
+                    alt=""
+                >
+
+                <div>
+                    <h3>Email Address</h3>
+
+                    <p>
+                        info@bluebeak.com<br>
+                        support@bluebeak.com
+                    </p>
+                </div>
+
+            </article>
+
+
+            <!-- Business Hours -->
+
+            <article class="contact-info-card">
+
+                <img
+                    src="{% static 'images/contact-hours.png' %}"
+                    alt=""
+                >
+
+                <div>
+                    <h3>Business Hours</h3>
+
+                    <p>
+                        Monday - Friday: 8:00 AM - 6:00 PM<br>
+                        Saturday: 9:00 AM-4:00 PM<br>
+                        Sunday: Closed
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+
+    <!-- Right Section: Contact Form -->
+
+    <div class="contact-form-panel" id="consultation">
+
+        <h2>Send Us a Message</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success" role="status">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST"
+              action="{% url 'website:contact' %}#consultation">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="contact-form-grid">
+
+                <!-- Name -->
+
+                <div class="contact-field">
+
+                    <label for="{{ form.name.id_for_label }}">
+                        Name
+                    </label>
+
+                    {{ form.name }}
+                    {{ form.name.errors }}
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="contact-field">
+
+                    <label for="{{ form.email.id_for_label }}">
+                        Email Address
+                    </label>
+
+                    {{ form.email }}
+                    {{ form.email.errors }}
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="contact-field">
+
+                    <label for="{{ form.phone.id_for_label }}">
+                        Phone Number
+                    </label>
+
+                    <div class="contact-phone-input">
+
+                        <span class="contact-phone-prefix">
+
+                            <img
+                                src="{% static 'images/india-flag.svg' %}"
+                                alt="India"
+                            >
+
+                            +91-
+
+                        </span>
+
+                        {{ form.phone }}
+
+                    </div>
+
+                    {{ form.phone.errors }}
+
+                </div>
+
+
+                <!-- Project Type -->
+
+                <div class="contact-field">
+
+                    <label for="{{ form.project_type.id_for_label }}">
+                        Project Type
+                    </label>
+
+                    {{ form.project_type }}
+                    {{ form.project_type.errors }}
+
+                </div>
+
+
+                <!-- Location -->
+
+                <div class="contact-field">
+
+                    <label for="{{ form.location.id_for_label }}">
+                        Location
+                    </label>
+
+                    {{ form.location }}
+                    {{ form.location.errors }}
+
+                </div>
+
+
+                <!-- Message -->
+
+                <div class="contact-field contact-message-field">
+
+                    <label for="{{ form.message.id_for_label }}">
+                        Message
+                    </label>
+
+                    {{ form.message }}
+                    {{ form.message.errors }}
+
+                </div>
+
+            </div>
+
+
+            <!-- Submit Button -->
+
+            <button type="submit" class="contact-cta contact-submit">
+
+                <span class="contact-cta-text">
+                    Send Message
+                </span>
+
+                <span class="contact-cta-arrow" aria-hidden="true">
+                    &#8250;
+                </span>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- Interactive Google Maps -->
+
+<section class="contact-map-section">
+
+    <div class="contact-map">
+
+        <iframe
+            src="https://maps.google.com/maps?q=13.0827,80.2707&z=11&output=embed"
+            title="BluePeak demo office location in Chennai"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+        <!-- Location Information -->
+
+        <div class="contact-map-info">
+
+            <div>
+                <h3>India</h3>
+                <p>Chennai, Tamil Nadu</p>
+            </div>
+
+            <a
+                href="https://www.google.com/maps/dir/?api=1&destination=13.0827,80.2707"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get directions to demo office location"
+            >
+                <img
+                    src="{% static 'images/map-directions.png' %}"
+                    alt=""
+                >
+            </a>
+
+        </div>
+
+        <!-- Open Full Map -->
+
+        <a
+            class="contact-map-expand"
+            href="https://www.google.com/maps/search/?api=1&query=13.0827,80.2707"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open full Google Maps"
+        >
+            <img
+                src="{% static 'images/map-expand.png' %}"
+                alt=""
+            >
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Bottom Consultation Banner -->
+
+<section class="contact-consultation">
+
+    <div class="contact-consultation-background"></div>
+
+    <div class="contact-consultation-content">
+
+        <h2>Ready to Start Your Construction Journey?</h2>
+
+        <p>
+            Book a free technical consultation and get a
+            transparent cost estimate for your project.
+        </p>
+
+        <a href="#consultation" class="contact-cta">
+
+            <span class="contact-cta-text">
+                Book Free Consultation Today
+            </span>
+
+            <span class="contact-cta-arrow" aria-hidden="true">
+                &#8250;
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
 {% endblock %}

@@ -3,7 +3,7 @@ from django.http import Http404
 from django.contrib import messages
 from django.urls import reverse
 
-from .forms import ConsultationForm
+from .forms import ConsultationForm, ContactForm
 
 
 SERVICES = [
@@ -362,4 +362,35 @@ def about(request):
 
 
 def contact(request):
-    return render(request, 'website/contact.html')
+
+    if request.method == 'POST':
+
+        form = ContactForm(request.POST)
+
+        if form.is_valid():
+
+            consultation = form.save(commit=False)
+            consultation.source = 'Contact'
+            consultation.save()
+
+            messages.success(
+                request,
+                'Thank you! Your message has been received. '
+                'Our team will contact you shortly.'
+            )
+
+            return redirect(
+                reverse('website:contact') + '#consultation'
+            )
+
+    else:
+
+        form = ContactForm(
+            initial={'location': 'Chennai'}
+        )
+
+    return render(
+        request,
+        'website/contact.html',
+        {'form': form}
+    )

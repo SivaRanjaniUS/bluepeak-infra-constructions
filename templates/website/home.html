@@ -88,23 +88,20 @@ Home | BluePeak Infra & Constructions
 
                     <label for="projectType">Project Type</label>
 
-                    <select id="projectType" name="project_type" required>
+                    <select name="project_type" id="id_project_type" required>
 
-                        <option value="" disabled {% if not form.project_type.value %}selected{% endif %}>
-                            Select type
-                        </option>
+    <option value="">Select type</option>
 
-                        {% for value, label in form.project_type.field.choices %}
+    {% for value, label in form.fields.project_type.choices %}
+        {% if value %}
+            <option value="{{ value }}"
+                {% if form.project_type.value == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endif %}
+    {% endfor %}
 
-                        {% if value %}
-                        <option value="{{ value }}" {% if form.project_type.value == value %}selected{% endif %}> {{ label
-                            }}
-                        </option>
-                        {% endif %}
-
-                        {% endfor %}
-
-                    </select>
+</select>
 
                 </div>
 
